@@ -12,6 +12,7 @@ Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/me', [AuthController::class, 'me']);
 
 Route::get('/transactions', [TransactionController::class, 'index']);
+Route::post('/transactions/bulk', [TransactionController::class, 'bulkStore']);
 Route::post('/transactions', [TransactionController::class, 'store']);
 Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy']);
 
@@ -26,3 +27,4 @@ Route::post('/targets/{target}/entries', [TargetController::class, 'storeEntry']
 
 Route::put('/profile', [ProfileController::class, 'update']);
 Route::put('/change-password', [ProfileController::class, 'changePassword']);
+
